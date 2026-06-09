@@ -22,7 +22,7 @@ OpenCV.js was initially created in Parallel Architectures and Systems Group at U
 OpenCV.js Tutorials
 -----------------------
 
-OpenCV introduces a new set of tutorials that will guide you through various functions available in OpenCV.js. **This guide is mainly focused on OpenCV 3.x version**.
+OpenCV introduces a new set of tutorials that will guide you through various functions available in OpenCV.js. **This guide is mainly focused on OpenCV 5.x version**.
 
 The purpose of OpenCV.js tutorials is to:
 -# Help with adaptability of OpenCV in web development

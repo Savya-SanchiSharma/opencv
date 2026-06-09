@@ -70,7 +70,7 @@ Code
 Minimal Python example for chromatic aberration correction:
 
 ```
-import cv2 as cv
+import cv2
 
 INPUT      = "path/to/input.jpg"
 CALIB_YAML = "path/to/ca_photo_calib.yaml"
@@ -80,18 +80,18 @@ SHOW       = True
 
 FileStorage fs(parsed_args.coeffs_file, FileStorage::READ);
 coeffMat, calib_size, degree = cv2.loadChromaticAberrationParams(fs.root())
-corrected = cv.correctChromaticAberration(img, coeffMat, calib_size, degree, BAYER)
+corrected = cv2.correctChromaticAberration(img, coeffMat, calib_size, degree, BAYER)
 
 if SHOW:
-    cv.namedWindow("Original",  cv.WINDOW_AUTOSIZE)
-    cv.namedWindow("Corrected", cv.WINDOW_AUTOSIZE)
-    cv.imshow("Original",  img)
-    cv.imshow("Corrected", corrected)
+    cv2.namedWindow("Original",  cv2.WINDOW_AUTOSIZE)
+    cv2.namedWindow("Corrected", cv2.WINDOW_AUTOSIZE)
+    cv2.imshow("Original",  img)
+    cv2.imshow("Corrected", corrected)
     print("Press any key to close...")
-    cv.waitKey(0)
-    cv.destroyAllWindows()
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
 
-cv.imwrite(OUTPUT, corrected)
+cv2.imwrite(OUTPUT, corrected)
 ```
 
 

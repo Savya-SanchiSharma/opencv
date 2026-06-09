@@ -88,15 +88,15 @@ cmake --build .  --target install --config release
 cmake --build .  --target install --config debug
 popd
 @endcode
-    In this script I suppose you use VS 2015 in 64 bits
+In this script I suppose you use VS 2015 in 64 bits
 @code{.bash}
 CMAKE_GENERATOR_OPTIONS=-G"Visual Studio 14 2015 Win64"
 @endcode
-    and opencv will be installed in c:/lib/install/opencv
+and opencv will be installed in c:/lib/install/opencv
 @code{.bash}
 -DCMAKE_INSTALL_PREFIX="$myRepo/install/$RepoSource"
 @endcode
-    with no Perf tests, no tests, no doc, no CUDA and no example
+ with no Perf tests, no tests, no doc, no CUDA and no example
 @code{.bash}
 CMAKE_OPTIONS=(-DBUILD_PERF_TESTS:BOOL=OFF -DBUILD_TESTS:BOOL=OFF -DBUILD_DOCS:BOOL=OFF -DBUILD_EXAMPLES:BOOL=OFF)
 @endcode

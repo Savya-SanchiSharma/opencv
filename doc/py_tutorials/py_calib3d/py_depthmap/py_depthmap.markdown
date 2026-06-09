@@ -38,13 +38,13 @@ Code
 Below code snippet shows a simple procedure to create a disparity map.
 @code{.py}
 import numpy as np
-import cv2 as cv
+import cv2
 from matplotlib import pyplot as plt
 
-imgL = cv.imread('tsukuba_l.png', cv.IMREAD_GRAYSCALE)
-imgR = cv.imread('tsukuba_r.png', cv.IMREAD_GRAYSCALE)
+imgL = cv2.imread('tsukuba_l.png', cv2.IMREAD_GRAYSCALE)
+imgR = cv2.imread('tsukuba_r.png', cv2.IMREAD_GRAYSCALE)
 
-stereo = cv.StereoBM.create(numDisparities=16, blockSize=15)
+stereo = cv2.StereoBM.create(numDisparities=16, blockSize=15)
 disparity = stereo.compute(imgL,imgR)
 plt.imshow(disparity,'gray')
 plt.show()

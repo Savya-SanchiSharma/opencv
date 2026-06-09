@@ -6,36 +6,36 @@ Goals
 
 -   Learn to apply different geometric transformations to images, like translation, rotation, affine
     transformation etc.
--   You will see these functions: **cv.getPerspectiveTransform**
+-   You will see these functions: **cv2.getPerspectiveTransform**
 
 Transformations
 ---------------
 
-OpenCV provides two transformation functions, **cv.warpAffine** and **cv.warpPerspective**, with
-which you can perform all kinds of transformations. **cv.warpAffine** takes a 2x3 transformation
-matrix while **cv.warpPerspective** takes a 3x3 transformation matrix as input.
+OpenCV provides two transformation functions, **cv2.warpAffine** and **cv2.warpPerspective**, with
+which you can perform all kinds of transformations. **cv2.warpAffine** takes a 2x3 transformation
+matrix while **cv2.warpPerspective** takes a 3x3 transformation matrix as input.
 
 ### Scaling
 
-Scaling is just resizing of the image. OpenCV comes with a function **cv.resize()** for this
+Scaling is just resizing of the image. OpenCV comes with a function **cv2.resize()** for this
 purpose. The size of the image can be specified manually, or you can specify the scaling factor.
-Different interpolation methods are used. Preferable interpolation methods are **cv.INTER_AREA**
-for shrinking and **cv.INTER_CUBIC** (slow) & **cv.INTER_LINEAR** for zooming. By default,
-the interpolation method **cv.INTER_LINEAR** is used for all resizing purposes. You can resize an
+Different interpolation methods are used. Preferable interpolation methods are **cv2.INTER_AREA**
+for shrinking and **cv2.INTER_CUBIC** (slow) & **cv2.INTER_LINEAR** for zooming. By default,
+the interpolation method **cv2.INTER_LINEAR** is used for all resizing purposes. You can resize an
 input image with either of following methods:
 @code{.py}
 import numpy as np
-import cv2 as cv
+import cv2
 
-img = cv.imread('messi5.jpg')
+img = cv2.imread('messi5.jpg')
 assert img is not None, "file could not be read, check with os.path.exists()"
 
-res = cv.resize(img,None,fx=2, fy=2, interpolation = cv.INTER_CUBIC)
+res = cv2.resize(img,None,fx=2, fy=2, interpolation = cv2.INTER_CUBIC)
 
 #OR
 
 height, width = img.shape[:2]
-res = cv.resize(img,(2*width, 2*height), interpolation = cv.INTER_CUBIC)
+res = cv2.resize(img,(2*width, 2*height), interpolation = cv2.INTER_CUBIC)
 @endcode
 ### Translation
 
@@ -44,26 +44,26 @@ be \f$(t_x,t_y)\f$, you can create the transformation matrix \f$\textbf{M}\f$ as
 
 \f[M = \begin{bmatrix} 1 & 0 & t_x \\ 0 & 1 & t_y  \end{bmatrix}\f]
 
-You can take make it into a Numpy array of type np.float32 and pass it into the **cv.warpAffine()**
+You can take make it into a Numpy array of type np.float32 and pass it into the **cv2.warpAffine()**
 function. See the below example for a shift of (100,50):
 @code{.py}
 import numpy as np
-import cv2 as cv
+import cv2
 
-img = cv.imread('messi5.jpg', cv.IMREAD_GRAYSCALE)
+img = cv2.imread('messi5.jpg', cv2.IMREAD_GRAYSCALE)
 assert img is not None, "file could not be read, check with os.path.exists()"
 rows,cols = img.shape
 
 M = np.float32([[1,0,100],[0,1,50]])
-dst = cv.warpAffine(img,M,(cols,rows))
+dst = cv2.warpAffine(img,M,(cols,rows))
 
-cv.imshow('img',dst)
-cv.waitKey(0)
-cv.destroyAllWindows()
+cv2.imshow('img',dst)
+cv2.waitKey(0)
+cv2.destroyAllWindows()
 @endcode
 **warning**
 
-The third argument of the **cv.warpAffine()** function is the size of the output image, which should
+The third argument of the **cv2.warpAffine()** function is the size of the output image, which should
 be in the form of **(width, height)**. Remember width = number of columns, and height = number of
 rows.
 
@@ -86,16 +86,16 @@ where:
 
 \f[\begin{array}{l} \alpha =  scale \cdot \cos \theta , \\ \beta =  scale \cdot \sin \theta \end{array}\f]
 
-To find this transformation matrix, OpenCV provides a function, **cv.getRotationMatrix2D**. Check out the
+To find this transformation matrix, OpenCV provides a function, **cv2.getRotationMatrix2D**. Check out the
 below example which rotates the image by 90 degree with respect to center without any scaling.
 @code{.py}
-img = cv.imread('messi5.jpg', cv.IMREAD_GRAYSCALE)
+img = cv2.imread('messi5.jpg', cv2.IMREAD_GRAYSCALE)
 assert img is not None, "file could not be read, check with os.path.exists()"
 rows,cols = img.shape
 
 # cols-1 and rows-1 are the coordinate limits.
-M = cv.getRotationMatrix2D(((cols-1)/2.0,(rows-1)/2.0),90,1)
-dst = cv.warpAffine(img,M,(cols,rows))
+M = cv2.getRotationMatrix2D(((cols-1)/2.0,(rows-1)/2.0),90,1)
+dst = cv2.warpAffine(img,M,(cols,rows))
 @endcode
 See the result:
 
@@ -105,21 +105,21 @@ See the result:
 
 In affine transformation, all parallel lines in the original image will still be parallel in the
 output image. To find the transformation matrix, we need three points from the input image and their
-corresponding locations in the output image. Then **cv.getAffineTransform** will create a 2x3 matrix
-which is to be passed to **cv.warpAffine**.
+corresponding locations in the output image. Then **cv2.getAffineTransform** will create a 2x3 matrix
+which is to be passed to **cv2.warpAffine**.
 
 Check the below example, and also look at the points I selected (which are marked in green color):
 @code{.py}
-img = cv.imread('drawing.png')
+img = cv2.imread('drawing.png')
 assert img is not None, "file could not be read, check with os.path.exists()"
 rows,cols,ch = img.shape
 
 pts1 = np.float32([[50,50],[200,50],[50,200]])
 pts2 = np.float32([[10,100],[200,50],[100,250]])
 
-M = cv.getAffineTransform(pts1,pts2)
+M = cv2.getAffineTransform(pts1,pts2)
 
-dst = cv.warpAffine(img,M,(cols,rows))
+dst = cv2.warpAffine(img,M,(cols,rows))
 
 plt.subplot(121),plt.imshow(img),plt.title('Input')
 plt.subplot(122),plt.imshow(dst),plt.title('Output')
@@ -135,21 +135,21 @@ For perspective transformation, you need a 3x3 transformation matrix. Straight l
 straight even after the transformation. To find this transformation matrix, you need 4 points on the
 input image and corresponding points on the output image. Among these 4 points, 3 of them should not
 be collinear. Then the transformation matrix can be found by the function
-**cv.getPerspectiveTransform**. Then apply **cv.warpPerspective** with this 3x3 transformation
+**cv2.getPerspectiveTransform**. Then apply **cv2.warpPerspective** with this 3x3 transformation
 matrix.
 
 See the code below:
 @code{.py}
-img = cv.imread('sudoku.png')
+img = cv2.imread('sudoku.png')
 assert img is not None, "file could not be read, check with os.path.exists()"
 rows,cols,ch = img.shape
 
 pts1 = np.float32([[56,65],[368,52],[28,387],[389,390]])
 pts2 = np.float32([[0,0],[300,0],[0,300],[300,300]])
 
-M = cv.getPerspectiveTransform(pts1,pts2)
+M = cv2.getPerspectiveTransform(pts1,pts2)
 
-dst = cv.warpPerspective(img,M,(300,300))
+dst = cv2.warpPerspective(img,M,(300,300))
 
 plt.subplot(121),plt.imshow(img),plt.title('Input')
 plt.subplot(122),plt.imshow(dst),plt.title('Output')

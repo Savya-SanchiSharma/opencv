@@ -5,26 +5,26 @@ Goal
 ----
 
 -   In this tutorial, you will learn simple thresholding, adaptive thresholding and Otsu's thresholding.
--   You will learn the functions **cv.threshold** and **cv.adaptiveThreshold**.
+-   You will learn the functions **cv2.threshold** and **cv2.adaptiveThreshold**.
 
 Simple Thresholding
 -------------------
 
 Here, the matter is straight-forward. For every pixel, the same threshold value is applied.
 If the pixel value is smaller than or equal to the threshold, it is set to 0, otherwise it is set to a maximum value.
-The function **cv.threshold** is used to apply the thresholding.
+The function **cv2.threshold** is used to apply the thresholding.
 The first argument is the source image, which **should be a grayscale image**.
 The second argument is the threshold value which is used to classify the pixel values.
 The third argument is the maximum value which is assigned to pixel values exceeding the threshold.
 OpenCV provides different types of thresholding which is given by the fourth parameter of the function.
-Basic thresholding as described above is done by using the type cv.THRESH_BINARY.
+Basic thresholding as described above is done by using the type cv2.THRESH_BINARY.
 All simple thresholding types are:
 
--   cv.THRESH_BINARY
--   cv.THRESH_BINARY_INV
--   cv.THRESH_TRUNC
--   cv.THRESH_TOZERO
--   cv.THRESH_TOZERO_INV
+-   cv2.THRESH_BINARY
+-   cv2.THRESH_BINARY_INV
+-   cv2.THRESH_TRUNC
+-   cv2.THRESH_TOZERO
+-   cv2.THRESH_TOZERO_INV
 
 See the documentation of the types for the differences.
 
@@ -33,17 +33,17 @@ The first is the threshold that was used and the second output is the **threshol
 
 This code compares the different simple thresholding types:
 @code{.py}
-import cv2 as cv
+import cv2
 import numpy as np
 from matplotlib import pyplot as plt
 
-img = cv.imread('gradient.png', cv.IMREAD_GRAYSCALE)
+img = cv2.imread('gradient.png', cv2.IMREAD_GRAYSCALE)
 assert img is not None, "file could not be read, check with os.path.exists()"
-ret,thresh1 = cv.threshold(img,127,255,cv.THRESH_BINARY)
-ret,thresh2 = cv.threshold(img,127,255,cv.THRESH_BINARY_INV)
-ret,thresh3 = cv.threshold(img,127,255,cv.THRESH_TRUNC)
-ret,thresh4 = cv.threshold(img,127,255,cv.THRESH_TOZERO)
-ret,thresh5 = cv.threshold(img,127,255,cv.THRESH_TOZERO_INV)
+ret,thresh1 = cv2.threshold(img,127,255,cv2.THRESH_BINARY)
+ret,thresh2 = cv2.threshold(img,127,255,cv2.THRESH_BINARY_INV)
+ret,thresh3 = cv2.threshold(img,127,255,cv2.THRESH_TRUNC)
+ret,thresh4 = cv2.threshold(img,127,255,cv2.THRESH_TOZERO)
+ret,thresh5 = cv2.threshold(img,127,255,cv2.THRESH_TOZERO_INV)
 
 titles = ['Original Image','BINARY','BINARY_INV','TRUNC','TOZERO','TOZERO_INV']
 images = [img, thresh1, thresh2, thresh3, thresh4, thresh5]
@@ -70,11 +70,11 @@ In that case, adaptive thresholding can help.
 Here, the algorithm determines the threshold for a pixel based on a small region around it.
 So we get different thresholds for different regions of the same image which gives better results for images with varying illumination.
 
-In addition to the parameters described above, the method cv.adaptiveThreshold takes three input parameters:
+In addition to the parameters described above, the method cv2.adaptiveThreshold takes three input parameters:
 
 The **adaptiveMethod** decides how the threshold value is calculated:
-    -   cv.ADAPTIVE_THRESH_MEAN_C: The threshold value is the mean of the neighbourhood area minus the constant **C**.
-    -   cv.ADAPTIVE_THRESH_GAUSSIAN_C: The threshold value is a gaussian-weighted sum of the neighbourhood
+    -   cv2.ADAPTIVE_THRESH_MEAN_C: The threshold value is the mean of the neighbourhood area minus the constant **C**.
+    -   cv2.ADAPTIVE_THRESH_GAUSSIAN_C: The threshold value is a gaussian-weighted sum of the neighbourhood
         values minus the constant **C**.
 
 The **blockSize** determines the size of the neighbourhood area and **C** is a constant that is subtracted from the mean or weighted sum of the neighbourhood pixels.
@@ -82,19 +82,19 @@ The **blockSize** determines the size of the neighbourhood area and **C** is a c
 The code below compares global thresholding and adaptive thresholding for an image with varying
 illumination:
 @code{.py}
-import cv2 as cv
+import cv2
 import numpy as np
 from matplotlib import pyplot as plt
 
-img = cv.imread('sudoku.png', cv.IMREAD_GRAYSCALE)
+img = cv2.imread('sudoku.png', cv2.IMREAD_GRAYSCALE)
 assert img is not None, "file could not be read, check with os.path.exists()"
-img = cv.medianBlur(img,5)
+img = cv2.medianBlur(img,5)
 
-ret,th1 = cv.threshold(img,127,255,cv.THRESH_BINARY)
-th2 = cv.adaptiveThreshold(img,255,cv.ADAPTIVE_THRESH_MEAN_C,\
-            cv.THRESH_BINARY,11,2)
-th3 = cv.adaptiveThreshold(img,255,cv.ADAPTIVE_THRESH_GAUSSIAN_C,\
-            cv.THRESH_BINARY,11,2)
+ret,th1 = cv2.threshold(img,127,255,cv2.THRESH_BINARY)
+th2 = cv2.adaptiveThreshold(img,255,cv2.ADAPTIVE_THRESH_MEAN_C,\
+            cv2.THRESH_BINARY,11,2)
+th3 = cv2.adaptiveThreshold(img,255,cv2.ADAPTIVE_THRESH_GAUSSIAN_C,\
+            cv2.THRESH_BINARY,11,2)
 
 titles = ['Original Image', 'Global Thresholding (v = 127)',
             'Adaptive Mean Thresholding', 'Adaptive Gaussian Thresholding']
@@ -120,7 +120,7 @@ Consider an image with only two distinct image values (*bimodal image*), where t
 A good threshold would be in the middle of those two values.
 Similarly, Otsu's method determines an optimal global threshold value from the image histogram.
 
-In order to do so, the cv.threshold() function is used, where cv.THRESH_OTSU is passed as an extra flag.
+In order to do so, the cv2.threshold() function is used, where cv2.THRESH_OTSU is passed as an extra flag.
 The threshold value can be chosen arbitrary.
 The algorithm then finds the optimal threshold value which is returned as the first output.
 
@@ -131,22 +131,22 @@ In the second case, Otsu's thresholding is applied directly.
 In the third case, the image is first filtered with a 5x5 gaussian kernel to remove the noise, then Otsu thresholding is applied.
 See how noise filtering improves the result.
 @code{.py}
-import cv2 as cv
+import cv2
 import numpy as np
 from matplotlib import pyplot as plt
 
-img = cv.imread('noisy2.png', cv.IMREAD_GRAYSCALE)
+img = cv2.imread('noisy2.png', cv2.IMREAD_GRAYSCALE)
 assert img is not None, "file could not be read, check with os.path.exists()"
 
 # global thresholding
-ret1,th1 = cv.threshold(img,127,255,cv.THRESH_BINARY)
+ret1,th1 = cv2.threshold(img,127,255,cv2.THRESH_BINARY)
 
 # Otsu's thresholding
-ret2,th2 = cv.threshold(img,0,255,cv.THRESH_BINARY+cv.THRESH_OTSU)
+ret2,th2 = cv2.threshold(img,0,255,cv2.THRESH_BINARY+cv2.THRESH_OTSU)
 
 # Otsu's thresholding after Gaussian filtering
-blur = cv.GaussianBlur(img,(5,5),0)
-ret3,th3 = cv.threshold(blur,0,255,cv.THRESH_BINARY+cv.THRESH_OTSU)
+blur = cv2.GaussianBlur(img,(5,5),0)
+ret3,th3 = cv2.threshold(blur,0,255,cv2.THRESH_BINARY+cv2.THRESH_OTSU)
 
 # plot all the images and their histograms
 images = [img, 0, th1,
@@ -186,12 +186,12 @@ where
 It actually finds a value of t which lies in between two peaks such that variances to both classes
 are minimal. It can be simply implemented in Python as follows:
 @code{.py}
-img = cv.imread('noisy2.png', cv.IMREAD_GRAYSCALE)
+img = cv2.imread('noisy2.png', cv2.IMREAD_GRAYSCALE)
 assert img is not None, "file could not be read, check with os.path.exists()"
-blur = cv.GaussianBlur(img,(5,5),0)
+blur = cv2.GaussianBlur(img,(5,5),0)
 
 # find normalized_histogram, and its cumulative distribution function
-hist = cv.calcHist([blur],[0],None,[256],[0,256])
+hist = cv2.calcHist([blur],[0],None,[256],[0,256])
 hist_norm = hist.ravel()/hist.sum()
 Q = hist_norm.cumsum()
 
@@ -218,7 +218,7 @@ for i in range(1,256):
         thresh = i
 
 # find otsu's threshold value with OpenCV function
-ret, otsu = cv.threshold(blur,0,255,cv.THRESH_BINARY+cv.THRESH_OTSU)
+ret, otsu = cv2.threshold(blur,0,255,cv2.THRESH_BINARY+cv2.THRESH_OTSU)
 print( "{} {}".format(thresh,ret) )
 @endcode
 

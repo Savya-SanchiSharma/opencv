@@ -34,16 +34,16 @@ pip install opencv-contrib-python-headless # no GUI/backends with extra modules 
 ### Tiny hello‑world
 
 ```python
-import cv2 as cv
+import cv2
 import numpy as np
 
-print("OpenCV:", cv.__version__)
+print("OpenCV:", cv2.__version__)
 img = np.zeros((120, 400, 3), dtype=np.uint8)
-cv.putText(img, "OpenCV OK", (10, 80), cv.FONT_HERSHEY_SIMPLEX, 2, (255,255,255), 3)
+cv2.putText(img, "OpenCV OK", (10, 80), cv2.FONT_HERSHEY_SIMPLEX, 2, (255,255,255), 3)
 # If you installed a non-headless build, you can display a window:
-# cv.imshow("hello", img); cv.waitKey(0)
+# cv2.imshow("hello", img); cv2.waitKey(0)
 # Always safe (headless or not): save to file
-cv.imwrite("hello.png", img)
+cv2.imwrite("hello.png", img)
 ```
 
 ## Virtual environments and IDEs

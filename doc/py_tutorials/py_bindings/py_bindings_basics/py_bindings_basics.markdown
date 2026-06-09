@@ -65,7 +65,7 @@ which is emulated as last dimension of numpy.ndarray and implicitly converted.
 However, such implicit conversion has problem with passing of 3D numpy arrays into C++ code
 (the last dimension is implicitly reinterpreted as number of channels).
 Refer to the [issue](https://github.com/opencv/opencv/issues/19091) for workarounds if you need to process 3D arrays or ND-arrays with channels.
-OpenCV 4.5.4+ has `cv.Mat` wrapper derived from `numpy.ndarray` to explicitly handle the channels behavior.
+OpenCV 4.5.4+ has `cv2.Mat` wrapper derived from `numpy.ndarray` to explicitly handle the channels behavior.
 
 
 How to extend new modules to Python?
