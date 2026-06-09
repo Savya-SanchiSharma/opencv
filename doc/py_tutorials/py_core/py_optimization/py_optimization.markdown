@@ -9,7 +9,7 @@ So in this chapter, you will learn:
 
 -   To measure the performance of your code.
 -   Some tips to improve the performance of your code.
--   You will see these functions: **cv.getTickCount**, **cv.getTickFrequency**, etc.
+-   You will see these functions: **cv2.getTickCount**, **cv2.getTickFrequency**, etc.
 
 Apart from OpenCV, Python also provides a module **time** which is helpful in measuring the time of
 execution. Another module **profile** helps to get a detailed report on the code, like how much time
@@ -20,35 +20,35 @@ ones, and for more details, check links in the **Additional Resources** section.
 Measuring Performance with OpenCV
 ---------------------------------
 
-The **cv.getTickCount** function returns the number of clock-cycles after a reference event (like the
+The **cv2.getTickCount** function returns the number of clock-cycles after a reference event (like the
 moment the machine was switched ON) to the moment this function is called. So if you call it before and
 after the function execution, you get the number of clock-cycles used to execute a function.
 
-The **cv.getTickFrequency** function returns the frequency of clock-cycles, or the number of
+The **cv2.getTickFrequency** function returns the frequency of clock-cycles, or the number of
 clock-cycles per second. So to find the time of execution in seconds, you can do following:
 @code{.py}
-e1 = cv.getTickCount()
+e1 = cv2.getTickCount()
 # your code execution
-e2 = cv.getTickCount()
-time = (e2 - e1)/ cv.getTickFrequency()
+e2 = cv2.getTickCount()
+time = (e2 - e1)/ cv2.getTickFrequency()
 @endcode
 We will demonstrate with following example. The following example applies median filtering with kernels
 of odd sizes ranging from 5 to 49. (Don't worry about what the result will look like - that is not our
 goal):
 @code{.py}
-img1 = cv.imread('messi5.jpg')
+img1 = cv2.imread('messi5.jpg')
 assert img1 is not None, "file could not be read, check with os.path.exists()"
 
-e1 = cv.getTickCount()
+e1 = cv2.getTickCount()
 for i in range(5,49,2):
-    img1 = cv.medianBlur(img1,i)
-e2 = cv.getTickCount()
-t = (e2 - e1)/cv.getTickFrequency()
+    img1 = cv2.medianBlur(img1,i)
+e2 = cv2.getTickCount()
+t = (e2 - e1)/cv2.getTickFrequency()
 print( t )
 
 # Result I got is 0.521107655 seconds
 @endcode
-@note You can do the same thing with the time module. Instead of cv.getTickCount, use the time.time() function.
+@note You can do the same thing with the time module. Instead of cv2.getTickCount, use the time.time() function.
 Then take the difference of the two times.
 
 Default Optimization in OpenCV
@@ -57,23 +57,23 @@ Default Optimization in OpenCV
 Many of the OpenCV functions are optimized using SSE2, AVX, etc. It contains the unoptimized code also.
 So if our system support these features, we should exploit them (almost all modern day processors
 support them). It is enabled by default while compiling. So OpenCV runs the optimized code if it is
-enabled, otherwise it runs the unoptimized code. You can use **cv.useOptimized()** to check if it is
-enabled/disabled and **cv.setUseOptimized()** to enable/disable it. Let's see a simple example.
+enabled, otherwise it runs the unoptimized code. You can use **cv2.useOptimized()** to check if it is
+enabled/disabled and **cv2.setUseOptimized()** to enable/disable it. Let's see a simple example.
 @code{.py}
 # check if optimization is enabled
-In [5]: cv.useOptimized()
+In [5]: cv2.useOptimized()
 Out[5]: True
 
-In [6]: %timeit res = cv.medianBlur(img,49)
+In [6]: %timeit res = cv2.medianBlur(img,49)
 10 loops, best of 3: 34.9 ms per loop
 
 # Disable it
-In [7]: cv.setUseOptimized(False)
+In [7]: cv2.setUseOptimized(False)
 
-In [8]: cv.useOptimized()
+In [8]: cv2.useOptimized()
 Out[8]: False
 
-In [9]: %timeit res = cv.medianBlur(img,49)
+In [9]: %timeit res = cv2.medianBlur(img,49)
 10 loops, best of 3: 64.1 ms per loop
 @endcode
 As you can see, optimized median filtering is \~2x faster than the unoptimized version. If you check its source,
@@ -115,11 +115,11 @@ working on this issue)*
 one or two elements, Python scalar is better than Numpy arrays. Numpy has the advantage when the size of
 the array is a little bit bigger.
 
-We will try one more example. This time, we will compare the performance of **cv.countNonZero()**
+We will try one more example. This time, we will compare the performance of **cv2.countNonZero()**
 and **np.count_nonzero()** for the same image.
 
 @code{.py}
-In [35]: %timeit z = cv.countNonZero(img)
+In [35]: %timeit z = cv2.countNonZero(img)
 100000 loops, best of 3: 15.8 us per loop
 
 In [36]: %timeit z = np.count_nonzero(img)

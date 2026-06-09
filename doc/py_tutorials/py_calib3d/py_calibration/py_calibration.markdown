@@ -79,7 +79,7 @@ pass in terms of square size).
 
 ### Setup
 
-So to find pattern in chess board, we can use the function, **cv.findChessboardCorners()**. We also
+So to find pattern in chess board, we can use the function, **cv2.findChessboardCorners()**. We also
 need to pass what kind of pattern we are looking for, like 8x8 grid, 5x5 grid etc. In this example, we
 use 7x6 grid. (Normally a chess board has 8x8 squares and 7x7 internal corners). It returns the
 corner points and retval which will be True if pattern is obtained. These corners will be placed in
@@ -94,18 +94,18 @@ are not sure how many images out of the 14 given are good.  Thus, we must read a
 ones.
 
 @note Instead of chess board, we can alternatively use a circular grid.  In this case, we must use the function
-**cv.findCirclesGrid()** to find the pattern. Fewer images are sufficient to perform camera calibration using a circular grid.
+**cv2.findCirclesGrid()** to find the pattern. Fewer images are sufficient to perform camera calibration using a circular grid.
 
-Once we find the corners, we can increase their accuracy using **cv.cornerSubPix()**. We can also
-draw the pattern using **cv.drawChessboardCorners()**. All these steps are included in below code:
+Once we find the corners, we can increase their accuracy using **cv2.cornerSubPix()**. We can also
+draw the pattern using **cv2.drawChessboardCorners()**. All these steps are included in below code:
 
 @code{.py}
 import numpy as np
-import cv2 as cv
+import cv2
 import glob
 
 # termination criteria
-criteria = (cv.TERM_CRITERIA_EPS + cv.TERM_CRITERIA_MAX_ITER, 30, 0.001)
+criteria = (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 30, 0.001)
 
 # prepare object points, like (0,0,0), (1,0,0), (2,0,0) ....,(6,5,0)
 objp = np.zeros((6*7,3), np.float32)
@@ -118,25 +118,25 @@ imgpoints = [] # 2d points in image plane.
 images = glob.glob('*.jpg')
 
 for fname in images:
-    img = cv.imread(fname)
-    gray = cv.cvtColor(img, cv.COLOR_BGR2GRAY)
+    img = cv2.imread(fname)
+    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
 
     # Find the chess board corners
-    ret, corners = cv.findChessboardCorners(gray, (7,6), None)
+    ret, corners = cv2.findChessboardCorners(gray, (7,6), None)
 
     # If found, add object points, image points (after refining them)
     if ret == True:
         objpoints.append(objp)
 
-        corners2 = cv.cornerSubPix(gray,corners, (11,11), (-1,-1), criteria)
+        corners2 = cv2.cornerSubPix(gray,corners, (11,11), (-1,-1), criteria)
         imgpoints.append(corners2)
 
         # Draw and display the corners
-        cv.drawChessboardCorners(img, (7,6), corners2, ret)
-        cv.imshow('img', img)
-        cv.waitKey(500)
+        cv2.drawChessboardCorners(img, (7,6), corners2, ret)
+        cv2.imshow('img', img)
+        cv2.waitKey(500)
 
-cv.destroyAllWindows()
+cv2.destroyAllWindows()
 @endcode
 One image with pattern drawn on it is shown below:
 
@@ -145,38 +145,38 @@ One image with pattern drawn on it is shown below:
 ### Calibration
 
 Now that we have our object points and image points, we are ready to go for calibration. We can
-use the function, **cv.calibrateCamera()** which returns the camera matrix, distortion coefficients,
+use the function, **cv2.calibrateCamera()** which returns the camera matrix, distortion coefficients,
 rotation and translation vectors etc.
 @code{.py}
-ret, mtx, dist, rvecs, tvecs = cv.calibrateCamera(objpoints, imgpoints, gray.shape[::-1], None, None)
+ret, mtx, dist, rvecs, tvecs = cv2.calibrateCamera(objpoints, imgpoints, gray.shape[::-1], None, None)
 @endcode
 
 ### Undistortion
 
 Now, we can take an image and undistort it. OpenCV comes with two
 methods for doing this. However first, we can refine the camera matrix based on a free scaling
-parameter using **cv.getOptimalNewCameraMatrix()**. If the scaling parameter alpha=0, it returns
+parameter using **cv2.getOptimalNewCameraMatrix()**. If the scaling parameter alpha=0, it returns
 undistorted image with minimum unwanted pixels. So it may even remove some pixels at image corners.
 If alpha=1, all pixels are retained with some extra black images. This function also returns an image ROI which
 can be used to crop the result.
 
 So, we take a new image (left12.jpg in this case. That is the first image in this chapter)
 @code{.py}
-img = cv.imread('left12.jpg')
+img = cv2.imread('left12.jpg')
 h,  w = img.shape[:2]
-newcameramtx, roi = cv.getOptimalNewCameraMatrix(mtx, dist, (w,h), 1, (w,h))
+newcameramtx, roi = cv2.getOptimalNewCameraMatrix(mtx, dist, (w,h), 1, (w,h))
 @endcode
-#### 1. Using **cv.undistort()**
+#### 1. Using **cv2.undistort()**
 
 This is the easiest way. Just call the function and use ROI obtained above to crop the result.
 @code{.py}
 # undistort
-dst = cv.undistort(img, mtx, dist, None, newcameramtx)
+dst = cv2.undistort(img, mtx, dist, None, newcameramtx)
 
 # crop the image
 x, y, w, h = roi
 dst = dst[y:y+h, x:x+w]
-cv.imwrite('calibresult.png', dst)
+cv2.imwrite('calibresult.png', dst)
 @endcode
 #### 2. Using **remapping**
 
@@ -184,13 +184,13 @@ This way is a little bit more difficult. First, find a mapping function from the
 use the remap function.
 @code{.py}
 # undistort
-mapx, mapy = cv.initUndistortRectifyMap(mtx, dist, None, newcameramtx, (w,h), 5)
-dst = cv.remap(img, mapx, mapy, cv.INTER_LINEAR)
+mapx, mapy = cv2.initUndistortRectifyMap(mtx, dist, None, newcameramtx, (w,h), 5)
+dst = cv2.remap(img, mapx, mapy, cv2.INTER_LINEAR)
 
 # crop the image
 x, y, w, h = roi
 dst = dst[y:y+h, x:x+w]
-cv.imwrite('calibresult.png', dst)
+cv2.imwrite('calibresult.png', dst)
 @endcode
 Still, both the methods give the same result. See the result below:
 
@@ -205,15 +205,15 @@ Re-projection Error
 -------------------
 
 Re-projection error gives a good estimation of just how exact the found parameters are. The closer the re-projection error is to zero, the more accurate the parameters we found are. Given the intrinsic, distortion, rotation and translation matrices,
-we must first transform the object point to image point using **cv.projectPoints()**. Then, we can calculate
+we must first transform the object point to image point using **cv2.projectPoints()**. Then, we can calculate
 the norm between what we got with our transformation and the corner finding algorithm. To find the
 RMSE (root mean squared error), we average the squared errors over all points and images, then take
 the square root.
 @code{.py}
 mean_error = 0
 for i in range(len(objpoints)):
-    imgpoints2, _ = cv.projectPoints(objpoints[i], rvecs[i], tvecs[i], mtx, dist)
-    error = cv.norm(imgpoints[i], imgpoints2, cv.NORM_L2SQR) / len(imgpoints2)
+    imgpoints2, _ = cv2.projectPoints(objpoints[i], rvecs[i], tvecs[i], mtx, dist)
+    error = cv2.norm(imgpoints[i], imgpoints2, cv2.NORM_L2SQR) / len(imgpoints2)
     mean_error += error
 
 print( "total error: {}".format(np.sqrt(mean_error/len(objpoints))) )

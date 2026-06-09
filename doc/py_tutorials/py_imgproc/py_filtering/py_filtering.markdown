@@ -15,7 +15,7 @@ As in one-dimensional signals, images also can be filtered with various low-pass
 high-pass filters (HPF), etc. LPF helps in removing noise, blurring images, etc. HPF filters help
 in finding edges in images.
 
-OpenCV provides a function **cv.filter2D()** to convolve a kernel with an image. As an example, we
+OpenCV provides a function **cv2.filter2D()** to convolve a kernel with an image. As an example, we
 will try an averaging filter on an image. A 5x5 averaging filter kernel will look like the below:
 
 \f[K =  \frac{1}{25} \begin{bmatrix} 1 & 1 & 1 & 1 & 1  \\ 1 & 1 & 1 & 1 & 1 \\ 1 & 1 & 1 & 1 & 1 \\ 1 & 1 & 1 & 1 & 1 \\ 1 & 1 & 1 & 1 & 1 \end{bmatrix}\f]
@@ -25,14 +25,14 @@ take the average, and replace the central pixel with the new average value. This
 for all the pixels in the image. Try this code and check the result:
 @code{.py}
 import numpy as np
-import cv2 as cv
+import cv2
 from matplotlib import pyplot as plt
 
-img = cv.imread('opencv_logo.png')
+img = cv2.imread('opencv_logo.png')
 assert img is not None, "file could not be read, check with os.path.exists()"
 
 kernel = np.ones((5,5),np.float32)/25
-dst = cv.filter2D(img,-1,kernel)
+dst = cv2.filter2D(img,-1,kernel)
 
 plt.subplot(121),plt.imshow(img),plt.title('Original')
 plt.xticks([]), plt.yticks([])
@@ -56,24 +56,24 @@ blur the edges). OpenCV provides four main types of blurring techniques.
 
 This is done by convolving an image with a normalized box filter. It simply takes the average of all
 the pixels under the kernel area and replaces the central element. This is done by the function
-**cv.blur()** or **cv.boxFilter()**. Check the docs for more details about the kernel. We should
+**cv2.blur()** or **cv2.boxFilter()**. Check the docs for more details about the kernel. We should
 specify the width and height of the kernel. A 3x3 normalized box filter would look like the below:
 
 \f[K =  \frac{1}{9} \begin{bmatrix} 1 & 1 & 1  \\ 1 & 1 & 1 \\ 1 & 1 & 1 \end{bmatrix}\f]
 
-@note If you don't want to use a normalized box filter, use **cv.boxFilter()**. Pass an argument
+@note If you don't want to use a normalized box filter, use **cv2.boxFilter()**. Pass an argument
 normalize=False to the function.
 
 Check a sample demo below with a kernel of 5x5 size:
 @code{.py}
-import cv2 as cv
+import cv2
 import numpy as np
 from matplotlib import pyplot as plt
 
-img = cv.imread('opencv-logo-white.png')
+img = cv2.imread('opencv-logo-white.png')
 assert img is not None, "file could not be read, check with os.path.exists()"
 
-blur = cv.blur(img,(5,5))
+blur = cv2.blur(img,(5,5))
 
 plt.subplot(121),plt.imshow(img),plt.title('Original')
 plt.xticks([]), plt.yticks([])
@@ -88,17 +88,17 @@ Result:
 ### 2. Gaussian Blurring
 
 In this method, instead of a box filter, a Gaussian kernel is used. It is done with the function,
-**cv.GaussianBlur()**. We should specify the width and height of the kernel which should be positive
+**cv2.GaussianBlur()**. We should specify the width and height of the kernel which should be positive
 and odd. We also should specify the standard deviation in the X and Y directions, sigmaX and sigmaY
 respectively. If only sigmaX is specified, sigmaY is taken as the same as sigmaX. If both are given as
 zeros, they are calculated from the kernel size. Gaussian blurring is highly effective in removing
 Gaussian noise from an image.
 
-If you want, you can create a Gaussian kernel with the function, **cv.getGaussianKernel()**.
+If you want, you can create a Gaussian kernel with the function, **cv2.getGaussianKernel()**.
 
 The above code can be modified for Gaussian blurring:
 @code{.py}
-blur = cv.GaussianBlur(img,(5,5),0)
+blur = cv2.GaussianBlur(img,(5,5),0)
 @endcode
 Result:
 
@@ -106,7 +106,7 @@ Result:
 
 ### 3. Median Blurring
 
-Here, the function **cv.medianBlur()** takes the median of all the pixels under the kernel area and the central
+Here, the function **cv2.medianBlur()** takes the median of all the pixels under the kernel area and the central
 element is replaced with this median value. This is highly effective against salt-and-pepper noise
 in an image. Interestingly, in the above filters, the central element is a newly
 calculated value which may be a pixel value in the image or a new value. But in median blurring,
@@ -115,7 +115,7 @@ effectively. Its kernel size should be a positive odd integer.
 
 In this demo, I added a 50% noise to our original image and applied median blurring. Check the result:
 @code{.py}
-median = cv.medianBlur(img,5)
+median = cv2.medianBlur(img,5)
 @endcode
 Result:
 
@@ -123,7 +123,7 @@ Result:
 
 ### 4. Bilateral Filtering
 
-**cv.bilateralFilter()** is highly effective in noise removal while keeping edges sharp. But the
+**cv2.bilateralFilter()** is highly effective in noise removal while keeping edges sharp. But the
 operation is slower compared to other filters. We already saw that a Gaussian filter takes the
 neighbourhood around the pixel and finds its Gaussian weighted average. This Gaussian filter is a
 function of space alone, that is, nearby pixels are considered while filtering. It doesn't consider
@@ -138,7 +138,7 @@ pixels at edges will have large intensity variation.
 
 The below sample shows use of a bilateral filter (For details on arguments, visit docs).
 @code{.py}
-blur = cv.bilateralFilter(img,9,75,75)
+blur = cv2.bilateralFilter(img,9,75,75)
 @endcode
 Result:
 

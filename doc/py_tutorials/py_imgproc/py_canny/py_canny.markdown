@@ -7,7 +7,7 @@ Goal
 In this chapter, we will learn about
 
 -   Concept of Canny edge detection
--   OpenCV functions for that : **cv.Canny()**
+-   OpenCV functions for that : **cv2.Canny()**
 
 Theory
 ------
@@ -72,7 +72,7 @@ So what we finally get is strong edges in the image.
 Canny Edge Detection in OpenCV
 ------------------------------
 
-OpenCV puts all the above in single function, **cv.Canny()**. We will see how to use it. First
+OpenCV puts all the above in single function, **cv2.Canny()**. We will see how to use it. First
 argument is our input image. Second and third arguments are our minVal and maxVal respectively.
 Fourth argument is aperture_size. It is the size of Sobel kernel used for find image gradients. By
 default it is 3. Last argument is L2gradient which specifies the equation for finding gradient
@@ -80,12 +80,12 @@ magnitude. If it is True, it uses the equation mentioned above which is more acc
 uses this function: \f$Edge\_Gradient \; (G) = |G_x| + |G_y|\f$. By default, it is False.
 @code{.py}
 import numpy as np
-import cv2 as cv
+import cv2
 from matplotlib import pyplot as plt
 
-img = cv.imread('messi5.jpg', cv.IMREAD_GRAYSCALE)
+img = cv2.imread('messi5.jpg', cv2.IMREAD_GRAYSCALE)
 assert img is not None, "file could not be read, check with os.path.exists()"
-edges = cv.Canny(img,100,200)
+edges = cv2.Canny(img,100,200)
 
 plt.subplot(121),plt.imshow(img,cmap = 'gray')
 plt.title('Original Image'), plt.xticks([]), plt.yticks([])

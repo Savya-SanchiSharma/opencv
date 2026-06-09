@@ -22,9 +22,9 @@ Accessing and Modifying pixel values
 Let's load a color image first:
 @code{.py}
 >>> import numpy as np
->>> import cv2 as cv
+>>> import cv2
 
->>> img = cv.imread('messi5.jpg')
+>>> img = cv2.imread('messi5.jpg')
 >>> assert img is not None, "file could not be read, check with os.path.exists()"
 @endcode
 You can access a pixel value by its row and column coordinates. For BGR image, it returns an array
@@ -105,8 +105,8 @@ Sometimes you will need to work separately on the B,G,R channels of an image. In
 to split the BGR image into single channels. In other cases, you may need to join these individual
 channels to create a BGR image. You can do this simply by:
 @code{.py}
->>> b,g,r = cv.split(img)
->>> img = cv.merge((b,g,r))
+>>> b,g,r = cv2.split(img)
+>>> img = cv2.merge((b,g,r))
 @endcode
 Or
 @code
@@ -120,14 +120,14 @@ Numpy indexing is faster:
 
 **Warning**
 
-cv.split() is a costly operation (in terms of time). So use it only if necessary. Otherwise go
+cv2.split() is a costly operation (in terms of time). So use it only if necessary. Otherwise go
 for Numpy indexing.
 
 Making Borders for Images (Padding)
 -----------------------------------
 
 If you want to create a border around an image, something like a photo frame, you can use
-**cv.copyMakeBorder()**. But it has more applications for convolution operation, zero
+**cv2.copyMakeBorder()**. But it has more applications for convolution operation, zero
 padding etc. This function takes following arguments:
 
 -   **src** - input image
@@ -135,35 +135,35 @@ padding etc. This function takes following arguments:
     directions
 
 -   **borderType** - Flag defining what kind of border to be added. It can be following types:
-    -   **cv.BORDER_CONSTANT** - Adds a constant colored border. The value should be given
+    -   **cv2.BORDER_CONSTANT** - Adds a constant colored border. The value should be given
         as next argument.
-    -   **cv.BORDER_REFLECT** - Border will be mirror reflection of the border elements,
+    -   **cv2.BORDER_REFLECT** - Border will be mirror reflection of the border elements,
         like this : *fedcba|abcdefgh|hgfedcb*
-    -   **cv.BORDER_REFLECT_101** or **cv.BORDER_DEFAULT** - Same as above, but with a
+    -   **cv2.BORDER_REFLECT_101** or **cv2.BORDER_DEFAULT** - Same as above, but with a
         slight change, like this : *gfedcb|abcdefgh|gfedcba*
-    -   **cv.BORDER_REPLICATE** - Last element is replicated throughout, like this:
+    -   **cv2.BORDER_REPLICATE** - Last element is replicated throughout, like this:
         *aaaaaa|abcdefgh|hhhhhhh*
-    -   **cv.BORDER_WRAP** - Can't explain, it will look like this :
+    -   **cv2.BORDER_WRAP** - Can't explain, it will look like this :
         *cdefgh|abcdefgh|abcdefg*
 
--   **value** - Color of border if border type is cv.BORDER_CONSTANT
+-   **value** - Color of border if border type is cv2.BORDER_CONSTANT
 
 Below is a sample code demonstrating all these border types for better understanding:
 @code{.py}
-import cv2 as cv
+import cv2
 import numpy as np
 from matplotlib import pyplot as plt
 
 BLUE = [255,0,0]
 
-img1 = cv.imread('opencv-logo.png')
+img1 = cv2.imread('opencv-logo.png')
 assert img1 is not None, "file could not be read, check with os.path.exists()"
 
-replicate = cv.copyMakeBorder(img1,10,10,10,10,cv.BORDER_REPLICATE)
-reflect = cv.copyMakeBorder(img1,10,10,10,10,cv.BORDER_REFLECT)
-reflect101 = cv.copyMakeBorder(img1,10,10,10,10,cv.BORDER_REFLECT_101)
-wrap = cv.copyMakeBorder(img1,10,10,10,10,cv.BORDER_WRAP)
-constant= cv.copyMakeBorder(img1,10,10,10,10,cv.BORDER_CONSTANT,value=BLUE)
+replicate = cv2.copyMakeBorder(img1,10,10,10,10,cv2.BORDER_REPLICATE)
+reflect = cv2.copyMakeBorder(img1,10,10,10,10,cv2.BORDER_REFLECT)
+reflect101 = cv2.copyMakeBorder(img1,10,10,10,10,cv2.BORDER_REFLECT_101)
+wrap = cv2.copyMakeBorder(img1,10,10,10,10,cv2.BORDER_WRAP)
+constant= cv2.copyMakeBorder(img1,10,10,10,10,cv2.BORDER_CONSTANT,value=BLUE)
 
 plt.subplot(231),plt.imshow(img1,'gray'),plt.title('ORIGINAL')
 plt.subplot(232),plt.imshow(replicate,'gray'),plt.title('REPLICATE')

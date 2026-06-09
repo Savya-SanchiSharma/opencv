@@ -37,13 +37,13 @@ emcmake sh -c 'echo ${EMSCRIPTEN}'
 @endcode
 
 
-The version 2.0.10 of emscripten is verified for latest WebAssembly. Please check the version of Emscripten to use the newest features of WebAssembly.
+The version 6.0.0 of emscripten is verified for latest WebAssembly. Please check the version of Emscripten to use the newest features of WebAssembly.
 
 For example:
 @code{.bash}
 ./emsdk update
-./emsdk install 2.0.10
-./emsdk activate 2.0.10
+./emsdk install 6.0.0
+./emsdk activate 6.0.0
 @endcode
 
 Obtaining OpenCV Source Code
@@ -306,16 +306,16 @@ docker run --rm --workdir /src -v "$(get-location):/src" "emscripten/emsdk" emcm
 @endcode
 
 @warning
-The example uses latest version of emscripten. If the build fails you should try a version that is known to work fine which is `2.0.10` using the following command:
+The example uses latest version of emscripten. If the build fails you should try a version that is known to work fine which is `6.0.0` using the following command:
 
 @code{.bash}
-docker run --rm -v $(pwd):/src -u $(id -u):$(id -g) emscripten/emsdk:2.0.10 emcmake python3 ./platforms/js/build_js.py build_js
+docker run --rm -v $(pwd):/src -u $(id -u):$(id -g) emscripten/emsdk:6.0.0 emcmake python3 ./platforms/js/build_js.py build_js
 @endcode
 
 In Windows use the following PowerShell command:
 
 @code{.bash}
-docker run --rm --workdir /src -v "$(get-location):/src" "emscripten/emsdk:2.0.10" emcmake python3 ./platforms/js/build_js.py build_js
+docker run --rm --workdir /src -v "$(get-location):/src" "emscripten/emsdk:6.0.0" emcmake python3 ./platforms/js/build_js.py build_js
 @endcode
 
 ### Building the documentation with Docker
@@ -323,7 +323,7 @@ docker run --rm --workdir /src -v "$(get-location):/src" "emscripten/emsdk:2.0.1
 To build the documentation `doxygen` needs to be installed. Create a file named `Dockerfile` with the following content:
 
 ```
-FROM emscripten/emsdk:2.0.10
+FROM emscripten/emsdk:6.0.0
 
 RUN apt-get update \
   && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends doxygen \

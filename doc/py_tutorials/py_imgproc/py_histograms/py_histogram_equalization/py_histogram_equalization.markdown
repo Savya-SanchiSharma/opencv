@@ -27,10 +27,10 @@ after reading that. Instead, here we will see its Numpy implementation. After th
 OpenCV function.
 @code{.py}
 import numpy as np
-import cv2 as cv
+import cv2
 from matplotlib import pyplot as plt
 
-img = cv.imread('wiki.jpg', cv.IMREAD_GRAYSCALE)
+img = cv2.imread('wiki.jpg', cv2.IMREAD_GRAYSCALE)
 assert img is not None, "file could not be read, check with os.path.exists()"
 
 hist,bins = np.histogram(img.flatten(),256,[0,256])
@@ -77,16 +77,16 @@ histogram equalized to make them all with same lighting conditions.
 Histograms Equalization in OpenCV
 ---------------------------------
 
-OpenCV has a function to do this, **cv.equalizeHist()**. Its input is just grayscale image and
+OpenCV has a function to do this, **cv2.equalizeHist()**. Its input is just grayscale image and
 output is our histogram equalized image.
 
 Below is a simple code snippet showing its usage for same image we used :
 @code{.py}
-img = cv.imread('wiki.jpg', cv.IMREAD_GRAYSCALE)
+img = cv2.imread('wiki.jpg', cv2.IMREAD_GRAYSCALE)
 assert img is not None, "file could not be read, check with os.path.exists()"
-equ = cv.equalizeHist(img)
+equ = cv2.equalizeHist(img)
 res = np.hstack((img,equ)) #stacking images side-by-side
-cv.imwrite('res.png',res)
+cv2.imwrite('res.png',res)
 @endcode
 ![image](images/equalization_opencv.jpg)
 
@@ -124,16 +124,16 @@ applied.
 Below code snippet shows how to apply CLAHE in OpenCV:
 @code{.py}
 import numpy as np
-import cv2 as cv
+import cv2
 
-img = cv.imread('tsukuba_l.png', cv.IMREAD_GRAYSCALE)
+img = cv2.imread('tsukuba_l.png', cv2.IMREAD_GRAYSCALE)
 assert img is not None, "file could not be read, check with os.path.exists()"
 
 # create a CLAHE object (Arguments are optional).
-clahe = cv.createCLAHE(clipLimit=2.0, tileGridSize=(8,8))
+clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8,8))
 cl1 = clahe.apply(img)
 
-cv.imwrite('clahe_2.jpg',cl1)
+cv2.imwrite('clahe_2.jpg',cl1)
 @endcode
 See the result below and compare it with results above, especially the statue region:
 
